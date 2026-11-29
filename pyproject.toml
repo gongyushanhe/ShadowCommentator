@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadowcommentator"
+version = "0.2.0"
+description = "Windows 10 本地 AI 弹幕陪玩"
+requires-python = ">=3.11"
+dependencies = [
+  "PySide6>=6.8,<6.11",
+  "numpy>=1.26,<3",
+  "opencv-python>=4.10,<5",
+  "windows-capture==2.0.1; sys_platform == 'win32'",
+  "mss>=10,<11",
+  "httpx>=0.28,<0.29",
+  "pydantic>=2.10,<3",
+  "nvidia-ml-py>=12,<14",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+shadowcommentator = "shadowcommentator.app.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shadowcommentator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
